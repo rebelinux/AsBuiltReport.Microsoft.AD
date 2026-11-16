@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ##### This project is community maintained and has no sponsorship from Microsoft, its employees or any of its affiliates.
 
+## [1.0.5] - Unreleased
+
+### Changed
+
+- Bump module version to `1.0.5`
+- Upgrade AsBuiltReport.Diagram module to version `1.0.13`
+- Update AsBuiltReport.Chart module to version `0.3.5`
+- Redisign diagram icons to improve visual representation of Active Directory components in the generated diagrams
+
 ## [1.0.4] - 2026-09-21
 
 ### Added
