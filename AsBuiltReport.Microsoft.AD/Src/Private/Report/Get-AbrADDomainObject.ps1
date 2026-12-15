@@ -43,6 +43,7 @@ function Get-AbrADDomainObject {
                     $Servers = $Computers | Where-Object { $_.OperatingSystem -like '*Serv*' } | Measure-Object
 
                     $script:Users = Invoke-CommandWithTimeout -Session $TempPssSession -ScriptBlock { Get-ADUser -ResultPageSize 1000 -Server $using:ValidDcFromDomain -Filter * -Property $using:ADUsersLimitedProperties -SearchBase ($using:Domain).distinguishedName }
+
                     $script:FSP = Invoke-CommandWithTimeout -Session $TempPssSession -ScriptBlock { Get-ADObject -Server $using:ValidDcFromDomain -Filter { ObjectClass -eq 'foreignSecurityPrincipal' } -Properties msds-principalname, memberof }
 
                     $script:PrivilegedUsers = $Users | Where-Object { $_.AdminCount -eq 1 }

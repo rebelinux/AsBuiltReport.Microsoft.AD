@@ -35,7 +35,7 @@ function ConvertTo-HashToYN {
                 $valueToProcess = $valueToProcess | Remove-NonPrintableAscii
             }
 
-            $convertedValue = ConvertTo-TextYN $valueToProcess
+            $convertedValue = ConvertTo-TextYN $valueToProcess 2>$null
 
             $result.add($i.Key, $convertedValue)
         } catch {

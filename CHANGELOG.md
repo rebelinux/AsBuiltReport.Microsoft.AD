@@ -14,7 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Bump module version to `1.0.5`
 - Upgrade AsBuiltReport.Diagram module to version `1.0.13`
 - Update AsBuiltReport.Chart module to version `0.3.5`
-- Redisign diagram icons to improve visual representation of Active Directory components in the generated diagrams
+- Redesign diagram icons to improve visual representation of Active Directory components in the generated diagrams
+- Enhance timeout handling in Invoke-CommandWithTimeout function with detailed warnings for timeouts and failures @klemsonguy
 
 ## [1.0.4] - 2026-09-21
 

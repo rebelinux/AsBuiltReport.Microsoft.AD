@@ -63,18 +63,23 @@ function Invoke-CommandWithTimeout {
         $job | Stop-Job -ErrorAction SilentlyContinue
         Remove-Job -Job $job -ErrorAction SilentlyContinue
 
-        Write-PScriboMessage -Message "Invoking '$ScriptBlock' command timed out after $(if ($TimeoutSeconds) {$TimeoutSeconds / 60} else {'Unknown'} ) minutes. Review JobsTimeOut option setting to ensure it is appropriate for your environment." -IsWarning
+        Write-PScriboMessage -Message "Invoke-CommandWithTimeout: Command '$ScriptBlock' timed out after $(if ($TimeoutSeconds) {$TimeoutSeconds / 60} else {'Unknown'} ) minutes. Review JobsTimeOut option setting to ensure it is appropriate for your environment." -IsWarning
 
         # Return null to indicate timeout
         return $null
     }
 
     # Get the job results if completed successfully
-    $results = Receive-Job -Job $job -ErrorAction SilentlyContinue
+    if ($job.State -eq 'Failed') {
+        Write-PScriboMessage -IsWarning -Message "Invoke-CommandWithTimeout: Remote PowerShell job FAILED. Command: $ScriptBlock"
+        Write-PScriboMessage -IsWarning -Message "Error: $($job.ChildJobs[0].Error)"
+    }
+    $results = Receive-Job -Job $job -ErrorAction Continue
+    #$results = Receive-Job -Job $job -ErrorAction SilentlyContinue
     # Remove the job after receiving results
     Remove-Job -Job $job -ErrorAction SilentlyContinue
 
     # Return the job results
-    Write-PScriboMessage -Message "Command '$ScriptBlock' completed successfully."
+    Write-PScriboMessage -Message "Invoke-CommandWithTimeout: Command '$ScriptBlock' completed successfully."
     return $results
 }
