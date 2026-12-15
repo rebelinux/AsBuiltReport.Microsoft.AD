@@ -11,11 +11,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Bump module version to `1.0.5`
-- Upgrade AsBuiltReport.Diagram module to version `1.0.13`
-- Update AsBuiltReport.Chart module to version `0.3.5`
-- Redesign diagram icons to improve visual representation of Active Directory components in the generated diagrams
-- Enhance timeout handling in Invoke-CommandWithTimeout function with detailed warnings for timeouts and failures @klemsonguy
+- Bump the module version to `1.0.5`
+- Upgrade the AsBuiltReport.Core dependency to version `1.6.5`
+- Upgrade the AsBuiltReport.Diagram dependency to version `1.0.14`
+- Upgrade the AsBuiltReport.Chart dependency to version `0.3.6`
+- Redesign diagram icons to provide clearer visual differentiation of Active Directory components in generated diagrams
+- Improve `Invoke-CommandWithTimeout` timeout handling with detailed warnings for timeout and execution failures @klemsonguy
+- Require PowerShell 7.6 or later
 
 ## [1.0.4] - 2026-09-21
 

@@ -33,7 +33,7 @@
     Description = 'A PowerShell module to generate an as built report on the configuration of Microsoft AD.'
 
     # Minimum version of the Windows PowerShell engine required by this module
-    PowerShellVersion = '7.4'
+    PowerShellVersion = '7.6'
 
     # Name of the Windows PowerShell host required by this module
     # PowerShellHostName = ''
@@ -54,15 +54,15 @@
     RequiredModules = @(
         @{
             ModuleName = 'AsBuiltReport.Core';
-            ModuleVersion = '1.6.4'
+            ModuleVersion = '1.6.5'
         },
         @{
             ModuleName = 'AsBuiltReport.Chart';
-            ModuleVersion = '0.3.5'
+            ModuleVersion = '0.3.6'
         },
         @{
             ModuleName = 'AsBuiltReport.Diagram';
-            ModuleVersion = '1.0.13'
+            ModuleVersion = '1.0.14'
         }
     )
 
