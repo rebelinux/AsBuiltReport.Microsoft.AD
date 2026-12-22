@@ -71,8 +71,7 @@ function Invoke-CommandWithTimeout {
 
     # Get the job results if completed successfully
     if ($job.State -eq 'Failed') {
-        Write-PScriboMessage -IsWarning -Message "Invoke-CommandWithTimeout: Remote PowerShell job FAILED. Command: $ScriptBlock"
-        Write-PScriboMessage -IsWarning -Message "Error: $($job.ChildJobs[0].Error)"
+        Write-PScriboMessage -IsWarning -Message "Invoke-CommandWithTimeout: Remote PowerShell job FAILED. Command: $ScriptBlock, Error: $($job.ChildJobs[0].Error)"
     }
     $results = Receive-Job -Job $job -ErrorAction Continue
     #$results = Receive-Job -Job $job -ErrorAction SilentlyContinue
